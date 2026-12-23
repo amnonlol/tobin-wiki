@@ -4,10 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tobin Underfoot wiki</title>
-<meta name="claude:search" content="A campaign wiki for a fantasy tabletop role-playing game, built from a player's handwritten session notebook in Hebrew. Read session summaries and pages on the party, characters, places, factions, gods, items and lore; search by English or Hebrew name and follow links between pages. Deep plum header with teal links and a compass sketch of the known lands, like a fan wiki or campaign codex.">
+<meta name="claude:search" content="A campaign wiki for a fantasy tabletop role-playing game, in English and Hebrew, built from a player's handwritten session notebook in Hebrew. Switch language with the toggle in the header. Read session summaries and pages on the party, characters, places, factions, gods, items and lore; search by English or Hebrew name and follow links between pages. Deep plum header with teal links and a compass sketch of the known lands, like a fan wiki or campaign codex.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@600;700&family=Rubik:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@600;700&family=Frank+Ruhl+Libre:wght@500;700&family=Rubik:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<script>
+// Language of the first view: from the link (#he-…, #he, #en, #…), else the last choice, else the browser's.
+{ const h = location.hash.slice(1); let l = /^he(-|$)/.test(h) ? 'he' : h ? 'en' : '';
+  if (!l) try { l = localStorage.getItem('tobin-lang'); } catch {}
+  if (l !== 'he' && l !== 'en') l = /^(he|iw)/i.test(navigator.language || '') ? 'he' : 'en';
+  document.documentElement.lang = l; document.documentElement.dir = l === 'he' ? 'rtl' : 'ltr'; }
+</script>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fbf9fd,#15111c);--ink:light-dark(#1d1726,#ece6f2);--mute:light-dark(#5f5470,#a99cb9);--acc:light-dark(#08776e,#4fd6c8);--card:light-dark(#f1ecf7,#201929);--line:light-dark(#ddd3e8,#372d45);--mark:light-dark(#fde58a,#5e4c10);--deep:#241a33;--deepink:#efe8f6;--deepmute:#b9a9cf;--glow:#4fd6c8}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -21,10 +28,11 @@ h2{font-size:23px;margin:1.6em 0 .5em}
 h3{font-size:19px;margin:1.3em 0 .4em}
 p,li{max-width:70ch}
 mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
-blockquote{margin:1em 0;padding:.6em 1em;border-inline-start:3px solid var(--acc);background:var(--card);border-radius:0 8px 8px 0}
+blockquote{margin:1em 0;padding:.6em 1em;border-inline-start:3px solid var(--acc);background:var(--card);border-start-end-radius:8px;border-end-end-radius:8px}
 blockquote p{margin:.3em 0}
 table{border-collapse:collapse;width:100%;font-size:16px}
 th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:start;vertical-align:top}
+[dir=rtl] td{unicode-bidi:plaintext;text-align:right}
 .tw{overflow-x:auto}
 code{overflow-wrap:anywhere}
 pre,.scroll{overflow-x:auto}
@@ -32,6 +40,16 @@ pre,.scroll{overflow-x:auto}
 .top{position:sticky;top:0;z-index:5;display:flex;gap:16px;align-items:center;padding:8px max(16px,4vw);background:var(--deep);color:var(--deepink);border-bottom:1px solid #3b2d4f}
 .brand{color:var(--deepink);text-decoration:none;font-size:20px;white-space:nowrap}
 .sbox{position:relative;flex:1;max-width:560px;margin-inline-start:auto}
+.lang{display:flex;border:1px solid #4a3a60;border-radius:8px;overflow:hidden;background:#160f20}
+.lang a{display:grid;place-items:center;min-height:42px;padding:0 13px;color:#c9b9de;text-decoration:none;font:600 15px "Rubik",sans-serif}
+.lang a:hover{color:var(--deepink)}
+.lang a[aria-current]{background:var(--glow);color:#160f20}
+.lang a:focus-visible{outline:2px solid var(--glow);outline-offset:-4px}
+.lang a[aria-current]:focus-visible{outline-color:#160f20}
+html:lang(en) [data-l=he],html:lang(he) [data-l=en]{display:none}
+html:lang(he) body{font-family:"Rubik",system-ui,sans-serif;font-size:16.5px;line-height:1.7}
+html:lang(he) :is(h1,h2,h3,.brand,.party b,.stats b){font-family:"Frank Ruhl Libre","Rubik",Georgia,serif}
+html:lang(he) :is(#q,.cats h3 small,#map text){font-family:"Rubik",sans-serif}
 #q{width:100%;font:16px "Alegreya Sans","Rubik",sans-serif;padding:10px 14px;border-radius:8px;border:1px solid #4a3a60;background:#160f20;color:#efe8f6;min-height:44px}
 #q::placeholder{color:#a593bd}
 #q:focus{outline:2px solid var(--glow);outline-offset:1px}
@@ -49,7 +67,7 @@ pre,.scroll{overflow-x:auto}
 .stats{display:flex;flex-wrap:wrap;gap:12px 32px;margin:20px 0 4px;padding:0}
 .stats li{list-style:none;font-size:15px;color:var(--deepmute)}
 .stats b{display:block;font:700 34px/1.1 Cinzel,serif;color:var(--deepink)}
-#map{width:100%;height:clamp(320px,36vw,400px);display:block}
+#map{direction:ltr;width:100%;height:clamp(320px,36vw,400px);display:block}
 #map text{font-family:"Alegreya Sans",sans-serif}
 .cap{font-size:14px;color:var(--deepmute);margin:6px 0 0}
 .wrap{display:grid;grid-template-columns:minmax(0,1fr);max-width:1240px;margin:0 auto}
@@ -57,7 +75,7 @@ pre,.scroll{overflow-x:auto}
 .nav{padding:16px 16px 32px;font-size:16px}
 .nav summary{cursor:pointer;font-weight:700;padding:8px 0;min-height:40px}
 .nav details details summary{font-weight:400;color:var(--mute)}
-.nav a{display:block;padding:3px 0 3px 10px;text-decoration:none;color:var(--ink)}
+.nav a{display:block;padding-block:3px;padding-inline:10px 0;text-decoration:none;color:var(--ink)}
 .nav a:hover,.nav a.cur{color:var(--acc)}
 .nav a.cur{font-weight:700}
 main{padding:8px max(16px,4vw) 72px}
@@ -80,20 +98,21 @@ main{padding:8px max(16px,4vw) 72px}
 .cats p{margin:0;font-size:16px}
 .load{color:var(--mute);margin:32px 0}
 @media(prefers-reduced-motion:no-preference){.party a,.chips a{transition:border-color .15s}}
-@media(max-width:600px){.brand{font-size:17px}table{font-size:14px}.stats b{font-size:28px}}
+@media(max-width:600px){.top{flex-wrap:wrap;gap:8px 12px}.brand{font-size:18px;margin-inline-end:auto}.sbox{order:3;flex:1 0 100%;max-width:none}html{scroll-padding-top:120px}table{font-size:14px}.stats b{font-size:28px}}
 </style>
 </head>
 <body>
 <header class="top">
-  <a href="#" class="brand">Tobin Underfoot</a>
+  <a href="#" class="brand" id="brand"><span data-l="en">Tobin Underfoot</span><span data-l="he">המחברת של טובין</span></a>
   <div class="sbox">
-    <input id="q" type="search" placeholder="Search names, places, sessions… (English or עברית)" autocomplete="off" aria-label="Search the wiki" aria-controls="res">
+    <input id="q" type="search" autocomplete="off" aria-label="Search the wiki" aria-controls="res">
     <div id="res" class="res" hidden></div>
   </div>
+  <nav class="lang" aria-label="Language / שפה"><a id="l-en" href="#en" lang="en" hreflang="en">English</a><a id="l-he" href="#he" lang="he" hreflang="he">עברית</a></nav>
 </header>
 <section class="hero" id="hero">
   <div class="in">
-    <div>
+    <div data-l="en">
       <h1>Tobin Underfoot's notebook</h1>
       <p>The campaign as Tobin Underfoot (טובין) wrote it down, session by session: the party, the people they met, the places they went and the mysteries still open.</p>
       <ul class="stats">
@@ -102,115 +121,179 @@ main{padding:8px max(16px,4vw) 72px}
       </ul>
       <p><a href="#overview">Read the overview</a> · <a href="#timeline">Timeline</a> · <a href="#glossary">Hebrew–English glossary</a></p>
     </div>
+    <div data-l="he">
+      <h1>המחברת של טובין</h1>
+      <p>הקמפיין כפי שטובין (<bdi>Tobin Underfoot</bdi>) כתב אותו, סשן אחרי סשן: החבורה, מי שהיא פגשה בדרך, המקומות שעברה בהם והתעלומות שעדיין פתוחות.</p>
+      <ul class="stats">
+        <li><b>56</b>סשנים</li>
+        <li><b>183</b>דמויות, מקומות ודברים</li>
+      </ul>
+      <p><a href="#he-overview">סקירה כללית</a> · <a href="#he-timeline">ציר הזמן</a> · <a href="#he-glossary">מילון השמות</a></p>
+    </div>
     <div>
       <svg id="map" role="img" aria-label="Compass sketch of the known lands"></svg>
-      <p class="cap">The known lands by compass direction only, as the notebook gives them. Under each city is the name written beside it on the map the party saw.</p>
+      <p class="cap" data-l="en">The known lands by compass direction only, as the notebook gives them. Under each city is the name written beside it on the map the party saw.</p>
+      <p class="cap" data-l="he">הארצות המוכרות לפי כיוון בלבד, כמו שהן מופיעות במחברת. מתחת לכל עיר כתוב השם שהופיע לידה במפה שהחבורה ראתה.</p>
     </div>
   </div>
 </section>
 <div class="wrap">
-  <nav class="nav" aria-label="All pages"><details id="navd"><summary>All pages</summary><div id="navl"></div></details></nav>
+  <nav class="nav" id="nav" aria-label="All pages"><details id="navd"><summary><span data-l="en">All pages</span><span data-l="he">כל הדפים</span></summary><div id="navl"></div></details></nav>
   <main id="main">
     <section id="home">
-      <h2>The party</h2>
+      <h2><span data-l="en">The party</span><span data-l="he">החבורה</span></h2>
       <div class="party" id="party"></div>
-      <h2>Browse</h2>
+      <h2><span data-l="en">Browse</span><span data-l="he">לעיון</span></h2>
       <div class="cats" id="cats"></div>
     </section>
     <article id="page" hidden></article>
-    <p class="load" id="load">Loading the notebook…</p>
+    <p class="load" id="load"><span data-l="en">Loading the notebook…</span><span data-l="he">טוען את המחברת…</span></p>
   </main>
 </div>
 
 <script>
 {
-const CFG = {"labels": {"overview": "Overview", "session": "Sessions", "party": "The party", "character": "Characters", "place": "Places", "faction": "Factions", "deity": "Deities", "item": "Items", "lore": "Lore", "raw": "Hebrew sources"}, "order": ["overview", "session", "party", "character", "place", "faction", "deity", "item", "lore", "raw"], "map": [{"t": "Skyspire", "x": 0, "y": 0, "n": "Corsillium around it", "src": "S2", "lab": [-18, 32, "end"], "s": "skyspire"}, {"t": "Dreiadalis", "x": 0, "y": -0.78, "n": "Filarion", "src": "S1, S15", "lab": [-14, 5, "end"], "s": "dreiadalis"}, {"t": "Havenwood", "x": 0.62, "y": -0.55, "n": "Waylon Astrea", "src": "S1, S15", "lab": [8, 28, "end"], "s": "havenwood"}, {"t": "Vaspera", "x": -0.8, "y": 0, "n": "Vilgath", "src": "S2, S15", "lab": [-8, -32, "start"], "s": "vaspera"}, {"t": "Cinderhold", "x": 0.8, "y": 0, "n": "Darvin", "src": "S2, S15", "lab": [8, 28, "end"], "s": "cinderhold"}, {"t": "The Black Castle", "x": 0, "y": 0.78, "n": "", "src": "S15, S42", "lab": [14, 5, "start"], "s": "the-black-castle"}]};
+const CFG = {"order": ["overview", "session", "party", "character", "place", "faction", "deity", "item", "lore", "raw"], "labels": {"en": {"overview": "Overview", "session": "Sessions", "party": "The party", "character": "Characters", "place": "Places", "faction": "Factions", "deity": "Deities", "item": "Items", "lore": "Lore", "raw": "Hebrew sources"}, "he": {"overview": "סקירה", "session": "סשנים", "party": "החבורה", "character": "דמויות", "place": "מקומות", "faction": "קבוצות וארגונים", "deity": "אלים", "item": "חפצים", "lore": "עולם ומושגים", "raw": "הטקסט מהמחברת"}}, "map": {"en": [{"t": "Skyspire", "x": 0, "y": 0, "n": "Corsillium around it", "src": "S2", "lab": [-18, 32, "end"], "s": "skyspire"}, {"t": "Dreiadalis", "x": 0, "y": -0.78, "n": "Filarion", "src": "S1, S15", "lab": [-14, 5, "end"], "s": "dreiadalis"}, {"t": "Havenwood", "x": 0.62, "y": -0.55, "n": "Waylon Astrea", "src": "S1, S15", "lab": [8, 28, "end"], "s": "havenwood"}, {"t": "Vaspera", "x": -0.8, "y": 0, "n": "Vilgath", "src": "S2, S15", "lab": [-8, -32, "start"], "s": "vaspera"}, {"t": "Cinderhold", "x": 0.8, "y": 0, "n": "Darvin", "src": "S2, S15", "lab": [8, 28, "end"], "s": "cinderhold"}, {"t": "The Black Castle", "x": 0, "y": 0.78, "n": "", "src": "S15, S42", "lab": [14, 5, "start"], "s": "the-black-castle"}], "he": [{"t": "סקייספייר", "x": 0, "y": 0, "n": "קורסיליום מסביב", "src": "S2", "lab": [-18, 32, "end"], "s": "skyspire"}, {"t": "דריאדאליס", "x": 0, "y": -0.78, "n": "פילריון", "src": "S1, S15", "lab": [-14, 5, "end"], "s": "dreiadalis"}, {"t": "הייבנווד", "x": 0.62, "y": -0.55, "n": "וויילון אסטריאה", "src": "S1, S15", "lab": [8, 28, "end"], "s": "havenwood"}, {"t": "ואספרה", "x": -0.8, "y": 0, "n": "וילגאת'", "src": "S2, S15", "lab": [-8, -32, "start"], "s": "vaspera"}, {"t": "סינדרהולד", "x": 0.8, "y": 0, "n": "דארבין", "src": "S2, S15", "lab": [8, 28, "end"], "s": "cinderhold"}, {"t": "הטירה השחורה", "x": 0, "y": 0.78, "n": "", "src": "S15, S42", "lab": [14, 5, "start"], "s": "the-black-castle"}]}};
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let P = [], BY = {}, TXT = {};
+const UI = {
+  en: {dir: 'ltr', pre: '', file: 'pages.json', s: 'S', wiki: 'Tobin Underfoot wiki', search: 'Search names, places, sessions…', searchLabel: 'Search the wiki',
+    nav: 'All pages', map: 'Compass sketch of the known lands', load: 'Loading the notebook…', fail: 'Could not load the wiki data', none: 'Nothing found.', also: 'Also', all: 'all…',
+    raw: p => `S${p.n} (Hebrew)`},
+  he: {dir: 'rtl', pre: 'he-', file: 'pages.he.json', s: 'ס', wiki: 'הוויקי של טובין', search: 'חיפוש שמות, מקומות, סשנים…', searchLabel: 'חיפוש בוויקי',
+    nav: 'כל הדפים', map: 'שרטוט של הארצות המוכרות לפי כיווני אוויר', load: 'טוען את המחברת…', fail: 'טעינת הנתונים נכשלה', none: 'לא נמצאו תוצאות.', also: 'כינויים', all: 'הכול…',
+    raw: p => `ס${p.n}: הטקסט המלא`},
+};
+const EDS = {};  // language -> {P: pages, BY: slug -> page, TXT: search text}
+let L = document.documentElement.lang === 'he' ? 'he' : 'en', T = UI[L], P = [], BY = {}, TXT = {}, shown = null;
+const href = s => '#' + T.pre + s;
 
-async function loadData() {
-  const inl = $('data');
-  if (inl) return JSON.parse(inl.textContent);
-  const r = await fetch('pages.json');
-  if (!r.body) return r.json();
-  const rd = r.body.getReader(), parts = [];
-  let got = 0;
-  for (;;) {
-    const {done, value} = await rd.read();
-    if (done) break;
-    parts.push(value); got += value.length;
-    $('load').textContent = `Loading the notebook… ${Math.round(got / 1024)} KB`;
+async function loadData(l) {
+  if (EDS[l]) return EDS[l];
+  let data;
+  const inl = $('data-' + l);
+  if (inl) data = JSON.parse(inl.textContent);
+  else {
+    const r = await fetch(UI[l].file);
+    if (!r.ok) throw new Error(r.status);
+    if (!r.body) data = await r.json();
+    else {
+      const rd = r.body.getReader(), parts = [];
+      let got = 0;
+      for (;;) {
+        const {done, value} = await rd.read();
+        if (done) break;
+        parts.push(value); got += value.length;
+        if (L === l) $('load').textContent = `${UI[l].load} ${Math.round(got / 1024)} KB`;
+      }
+      const buf = new Uint8Array(got); let o = 0;
+      for (const p of parts) { buf.set(p, o); o += p.length; }
+      data = JSON.parse(new TextDecoder().decode(buf));
+    }
   }
-  const buf = new Uint8Array(got); let o = 0;
-  for (const p of parts) { buf.set(p, o); o += p.length; }
-  return JSON.parse(new TextDecoder().decode(buf));
+  return EDS[l] = {P: data, BY: Object.fromEntries(data.map(p => [p.s, p])), TXT: {}};
 }
 
 function navList() {
+  const name = p => p.k === 'session' ? `${T.s}${p.n}: ${p.hd || p.t}` : p.k === 'raw' ? T.raw(p) : p.t;
   const groups = CFG.order.filter(k => k !== 'overview').map(k => {
     const ps = P.filter(p => p.k === k);
     if (!ps.length) return '';
-    return `<details><summary>${esc(CFG.labels[k])} (${ps.length})</summary>${ps.map(p => `<a href="#${p.s}" data-s="${p.s}">${esc(p.k === 'session' ? `S${p.n}: ${p.hd || p.t}` : p.k === 'raw' ? `S${p.n} (Hebrew)` : p.t)}</a>`).join('')}</details>`;
+    return `<details><summary>${esc(CFG.labels[L][k])} (${ps.length})</summary>${ps.map(p => `<a href="${href(p.s)}" data-s="${p.s}">${esc(name(p))}</a>`).join('')}</details>`;
   }).join('');
-  const top = ['overview', 'timeline', 'glossary', 'index', 'log'].filter(s => BY[s]).map(s => `<a href="#${s}" data-s="${s}">${esc(BY[s].t[0].toUpperCase() + BY[s].t.slice(1))}</a>`).join('');
+  const top = ['overview', 'timeline', 'glossary', 'index', 'log'].filter(s => BY[s]).map(s => `<a href="${href(s)}" data-s="${s}">${esc(BY[s].t[0].toUpperCase() + BY[s].t.slice(1))}</a>`).join('');
   $('navl').innerHTML = top + groups;
 }
 
 function homeView() {
   const party = P.filter(p => p.k === 'party').sort((a, b) => b.ses.length - a.ses.length);
-  $('party').innerHTML = party.map(p => `<a href="#${p.s}"><b>${esc(p.t)}</b> <span dir="auto">${esc(p.he)}</span><span>${esc(p.sum)}</span></a>`).join('');
+  $('party').innerHTML = party.map(p => `<a href="${href(p.s)}"><b>${esc(p.t)}</b> <span><bdi>${esc(p.o)}</bdi></span><span>${esc(p.sum)}</span></a>`).join('');
   $('cats').innerHTML = CFG.order.filter(k => !['overview', 'party', 'raw'].includes(k)).map(k => {
     const ps = P.filter(p => p.k === k);
     if (!ps.length) return '';
     const top = k === 'session' ? ps.slice(-5).reverse() : [...ps].sort((a, b) => b.ses.length - a.ses.length).slice(0, 8);
-    return `<div><h3>${esc(CFG.labels[k])} <small>${ps.length}</small></h3><p>${top.map(p => `<a href="#${p.s}">${esc(k === 'session' ? `S${p.n}: ${p.hd || p.t}` : p.t)}</a>`).join(' · ')}${ps.length > top.length ? ` · <a href="#index">all…</a>` : ''}</p></div>`;
+    return `<div><h3>${esc(CFG.labels[L][k])} <small>${ps.length}</small></h3><p>${top.map(p => `<a href="${href(p.s)}">${esc(k === 'session' ? `${T.s}${p.n}: ${p.hd || p.t}` : p.t)}</a>`).join(' · ')}${ps.length > top.length ? ` · <a href="${href('index')}">${T.all}</a>` : ''}</p></div>`;
   }).join('');
 }
 
 function drawMap() {
-  const svg = $('map'), W = svg.clientWidth, H = svg.clientHeight;
+  const svg = $('map'), W = svg.clientWidth, H = svg.clientHeight, M = CFG.map[L];
   if (!W) return;
   const cx = W / 2, cy = H / 2, R = Math.min(W * 0.4, H * 0.38), fs = W < 420 ? 13 : 15;
   const pt = m => [cx + m.x * R * (W > H * 1.2 ? 1.25 : 1), cy + m.y * R];
   let s = `<circle cx="${cx}" cy="${cy}" r="${R * 1.1}" fill="none" stroke="#5b4876" stroke-dasharray="3 6"/>`;
-  s += [['N', 0, -1], ['S', 0, 1], ['W', -1, 0], ['E', 1, 0]].map(([l, x, y]) => `<text x="${cx + x * (R * 1.1 + 14) * (x && W > H * 1.2 ? 1.12 : 1)}" y="${cy + y * (R * 1.1 + 14) + 5}" fill="#8f7cab" font-size="13" text-anchor="middle">${l}</text>`).join('');
-  const c = CFG.map[0];
-  for (const m of CFG.map.slice(1)) { const [x, y] = pt(m); s += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#4a3a62" stroke-width="1.5"/>`; }
-  for (const m of CFG.map) {
-    const [x, y] = pt(m), main = m === c, [dx, dy, anchor] = m.lab, ly = y + dy;
+  const dirs = L === 'he' ? ['צפון', 'דרום', 'מערב', 'מזרח'] : ['N', 'S', 'W', 'E'];
+  s += [[0, -1], [0, 1], [-1, 0], [1, 0]].map(([x, y], i) => `<text x="${Math.min(W - 18, Math.max(18, cx + x * (R * 1.1 + (L === 'he' ? 24 : 14)) * (x && W > H * 1.2 ? 1.12 : 1)))}" y="${cy + y * (R * 1.1 + 14) + 5}" fill="#8f7cab" font-size="13" text-anchor="middle">${dirs[i]}</text>`).join('');
+  const c = M[0];
+  for (const m of M.slice(1)) { const [x, y] = pt(m); s += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#4a3a62" stroke-width="1.5"/>`; }
+  for (const m of M) {
+    const [x, y] = pt(m), main = m === c, [dx, dy, anchor] = m.lab, ly = y + dy, end = L === 'he' ? '\u200f' : '';  // keeps a closing geresh on the left
     const node = main
       ? `<circle cx="${x}" cy="${y}" r="13" fill="#241a33" stroke="#4fd6c8" stroke-width="2"/><circle cx="${x}" cy="${y}" r="5" fill="#4fd6c8"/>`
       : `<circle cx="${x}" cy="${y}" r="8" fill="#4fd6c8"/><circle cx="${x - 2.5}" cy="${y - 2.5}" r="3" fill="#bff3ec"/>`;
-    const lab = `<text x="${x + dx}" y="${ly}" fill="#efe8f6" stroke="#241a33" stroke-width="4" paint-order="stroke" font-size="${fs + 2}" font-weight="700" text-anchor="${anchor}">${esc(m.t)}</text>` +
-      (m.n ? `<text x="${x + dx}" y="${ly + fs + 3}" fill="#b9a9cf" stroke="#241a33" stroke-width="4" paint-order="stroke" font-size="${fs - 1}" font-style="italic" text-anchor="${anchor}">${esc(m.n)}</text>` : '');
-    s += m.s ? `<a href="#${m.s}">${node}${lab}</a>` : node + lab;
+    const lab = `<text x="${x + dx}" y="${ly}" fill="#efe8f6" stroke="#241a33" stroke-width="4" paint-order="stroke" font-size="${fs + 2}" font-weight="700" text-anchor="${anchor}">${esc(m.t)}${end}</text>` +
+      (m.n ? `<text x="${x + dx}" y="${ly + fs + 3}" fill="#b9a9cf" stroke="#241a33" stroke-width="4" paint-order="stroke" font-size="${fs - 1}" font-style="italic" text-anchor="${anchor}">${esc(m.n)}${end}</text>` : '');
+    s += `<a href="${href(m.s)}">${node}${lab}</a>`;
   }
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
   svg.innerHTML = s;
 }
 
-function route() {
-  const s = decodeURIComponent(location.hash.slice(1));
-  const p = BY[s];
-  const isHome = !p;
+// #waylon is the English page, #he-waylon the Hebrew one; #en and #he are the two home pages; no hash keeps the language.
+function parseHash() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (!h) return [L, ''];
+  if (h === 'he' || h === 'en') return [h, ''];
+  return h.startsWith('he-') ? ['he', h.slice(3)] : ['en', h];
+}
+
+function setLang(l) {
+  L = l; T = UI[l];
+  const root = document.documentElement;
+  root.lang = l; root.dir = T.dir;
+  $('q').placeholder = T.search; $('q').setAttribute('aria-label', T.searchLabel);
+  $('nav').setAttribute('aria-label', T.nav); $('map').setAttribute('aria-label', T.map);
+  $('brand').href = '#' + l;
+  $('res').hidden = true;
+  try { localStorage.setItem('tobin-lang', l); } catch {}
+}
+
+async function route() {
+  const [l, s] = parseHash(), change = shown?.l !== l;
+  const ratio = change && shown?.s === s && s ? scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight) : 0;
+  setLang(l);
+  for (const k of ['en', 'he']) {
+    $('l-' + k).href = '#' + (s ? UI[k].pre + s : k);
+    if (k === l) $('l-' + k).setAttribute('aria-current', 'true'); else $('l-' + k).removeAttribute('aria-current');
+  }
+  if (!EDS[l]) {
+    $('load').textContent = T.load; $('load').hidden = false; $('home').hidden = true; $('page').hidden = true; $('navl').innerHTML = '';
+    if (s) $('hero').hidden = true; else drawMap();
+    try { await loadData(l); } catch (err) { if (L === l) $('load').textContent = `${T.fail} (${err.message}).`; return; }
+    if (parseHash().join() !== [l, s].join()) return;  // the reader moved on while it loaded
+  }
+  $('load').hidden = true;
+  ({P, BY, TXT} = EDS[l]);
+  if (change) { navList(); homeView(); }
+  shown = {l, s};
+  const p = BY[s], isHome = !p;
   $('hero').hidden = !isHome; $('home').hidden = !isHome; $('page').hidden = isHome;
   for (const a of document.querySelectorAll('.nav a')) a.classList.toggle('cur', a.dataset.s === s);
-  if (isHome) { document.title = 'Tobin Underfoot wiki'; drawMap(); return; }
-  const lab = CFG.labels[p.k] || '';
-  const al = p.al.length ? `<p class="meta">Also: <span dir="auto">${p.al.map(esc).join(', ')}</span></p>` : '';
-  $('page').innerHTML = `<p class="kind"><a href="#index">${esc(lab)}</a></p>` + p.h.replace(/(<\/h1>)/, `$1${al}`);
+  if (isHome) { document.title = T.wiki; drawMap(); return; }
+  const lab = CFG.labels[L][p.k] || '';
+  const al = p.al.length ? `<p class="meta">${T.also}: ${p.al.map(a => `<bdi>${esc(a)}</bdi>`).join(', ')}</p>` : '';
+  $('page').innerHTML = `<p class="kind"><a href="${href('index')}">${esc(lab)}</a></p>` + p.h.replace(/(<\/h1>)/, `$1${al}`);
   for (const t of $('page').querySelectorAll('table')) { if (!t.parentElement.classList.contains('tw')) { const w = document.createElement('div'); w.className = 'tw'; t.replaceWith(w); w.append(t); } }
-  document.title = `${p.t} · Tobin Underfoot wiki`;
-  window.scrollTo(0, 0);
+  document.title = `${p.t} · ${T.wiki}`;
+  window.scrollTo(0, ratio * (document.documentElement.scrollHeight - innerHeight));
 }
 
 function search(q) {
-  q = q.trim().toLowerCase();
+  q = q.trim().toLowerCase().replace(/[׳’]/g, "'").replace(/[״“”]/g, '"');
   if (!q) return [];
   const out = [];
   for (const p of P) {
-    const t = p.t.toLowerCase(), names = [p.he, ...p.al].join(' ').toLowerCase();
+    const t = p.t.toLowerCase(), names = [p.o, ...p.al].join(' ').toLowerCase();
     let sc = t.startsWith(q) ? 100 : t.includes(q) ? 70 : names.includes(q) ? 60 : (p.hd + ' ' + p.sum).toLowerCase().includes(q) ? 30 : 0;
     if (p.k === 'raw') sc = sc ? sc - 40 : 0;
     const txt = TXT[p.s] || (TXT[p.s] = p.h.replace(/<[^>]+>/g, ' ').toLowerCase());
@@ -223,40 +306,34 @@ function search(q) {
 
 function showResults() {
   const q = $('q').value, r = search(q), box = $('res');
-  if (!q.trim()) { box.hidden = true; return; }
+  if (!q.trim() || !P.length) { box.hidden = true; return; }
   box.innerHTML = r.length ? r.map((x, n) => {
-    const p = x.p, label = p.k === 'session' ? `${p.t}: ${p.hd}` : p.k === 'raw' ? `${p.t}` : p.t;
+    const p = x.p, label = p.k === 'session' ? `${p.t}: ${p.hd}` : p.t;
     const snip = x.i >= 0 && x.sc < 30 ? '…' + x.txt.slice(Math.max(0, x.i - 50), x.i + 70).trim() + '…' : p.sum;
-    return `<a href="#${p.s}" class="${n ? '' : 'on'}">${esc(label)} <small dir="auto">${esc(CFG.labels[p.k] || '')}${p.he ? ' · ' + esc(p.he) : ''} — ${esc(snip)}</small></a>`;
-  }).join('') : '<p>Nothing found.</p>';
+    return `<a href="${href(p.s)}" class="${n ? '' : 'on'}">${esc(label)} <small>${esc(CFG.labels[L][p.k] || '')}${p.o ? ` · <bdi>${esc(p.o)}</bdi>` : ''}: <bdi>${esc(snip)}</bdi></small></a>`;
+  }).join('') : `<p>${T.none}</p>`;
   box.hidden = false;
 }
 
-function boot(data) {
-  P = data; BY = Object.fromEntries(P.map(p => [p.s, p]));
-  $('load').remove();
-  navList(); homeView(); route();
-  if (matchMedia('(min-width:900px)').matches) $('navd').open = true;
-  addEventListener('hashchange', route);
-  const ro = new ResizeObserver(() => { if (!$('hero').hidden) drawMap(); });
-  ro.observe($('map'));
-  $('q').addEventListener('input', showResults);
-  $('q').addEventListener('keydown', e => {
-    const as = [...$('res').querySelectorAll('a')], i = as.findIndex(a => a.classList.contains('on'));
-    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-      e.preventDefault(); if (!as.length) return;
-      const j = (i + (e.key === 'ArrowDown' ? 1 : -1) + as.length) % as.length;
-      as.forEach((a, k) => a.classList.toggle('on', k === j)); as[j].scrollIntoView({block: 'nearest'});
-    } else if (e.key === 'Enter' && as[Math.max(i, 0)]) {
-      location.hash = as[Math.max(i, 0)].getAttribute('href'); $('res').hidden = true; $('q').blur();
-    } else if (e.key === 'Escape') { $('res').hidden = true; }
-  });
-  $('res').addEventListener('click', () => { $('res').hidden = true; });
-  document.addEventListener('click', e => { if (!e.target.closest('.sbox')) $('res').hidden = true; });
-  $('q').addEventListener('focus', showResults);
-}
-
-loadData().then(boot).catch(err => { $('load').textContent = 'Could not load the wiki data (' + err.message + ').'; });
+if (matchMedia('(min-width:900px)').matches) $('navd').open = true;
+addEventListener('hashchange', route);
+const mapSize = new ResizeObserver(() => { if (!$('hero').hidden) drawMap(); });
+mapSize.observe($('map'));
+$('q').addEventListener('input', showResults);
+$('q').addEventListener('keydown', e => {
+  const as = [...$('res').querySelectorAll('a')], i = as.findIndex(a => a.classList.contains('on'));
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    e.preventDefault(); if (!as.length) return;
+    const j = (i + (e.key === 'ArrowDown' ? 1 : -1) + as.length) % as.length;
+    as.forEach((a, k) => a.classList.toggle('on', k === j)); as[j].scrollIntoView({block: 'nearest'});
+  } else if (e.key === 'Enter' && as[Math.max(i, 0)]) {
+    location.hash = as[Math.max(i, 0)].getAttribute('href'); $('res').hidden = true; $('q').blur();
+  } else if (e.key === 'Escape') { $('res').hidden = true; }
+});
+$('res').addEventListener('click', () => { $('res').hidden = true; });
+document.addEventListener('click', e => { if (!e.target.closest('.sbox')) $('res').hidden = true; });
+$('q').addEventListener('focus', showResults);
+route();
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
